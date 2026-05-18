@@ -5,20 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>kuru.saving 咕嚕存錢日記 🐰</title>
   
-  <!-- 💡 【App 圖示設定】用戶將網頁加入主畫面後，手機桌面就會顯示你的專屬兔兔頭貼！ -->
+  <!-- App圖示設定 -->
   <link rel="apple-touch-icon" href="image.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="咕嚕存錢日記">
 
-  <!-- 引入 Tailwind CSS (日系極簡俐落線條美學) -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- 引入 React 與 ReactDOM 核心 -->
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   
-  <!-- 引入 Babel 瀏覽器動態編譯器 -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
@@ -38,7 +35,6 @@
       animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     
-    /* 💡 極簡美學升級：隱藏所有數字輸入框的上下微調箭頭（已補上標準屬性 appearance 解決 VS Code 相容性警告） */
     input::-webkit-outer-spin-button,
     input::-webkit-inner-spin-button {
       -webkit-appearance: none;
@@ -50,7 +46,6 @@
       appearance: textfield;
     }
 
-    /* 💡 隱藏手作商品橫向滑動時的滾動條，保持版面純淨 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -59,7 +54,6 @@
       scrollbar-width: none;
     }
 
-    /* 🎨 專屬調配：美化滑動條 (Range Input) 取代瀏覽器預設藍色，與網站色調高度適配 */
     input[type=range] {
       -webkit-appearance: none;
       appearance: none;
@@ -98,16 +92,12 @@
 </head>
 <body class="bg-[#FAF9F6] text-stone-800 antialiased selection:bg-stone-200 selection:text-stone-900 pb-16">
 
-  <!-- React 渲染節點 -->
   <div id="root"></div>
 
-  <!-- 使用 babel 在瀏覽器內即時將 React 轉譯為標準 HTML -->
   <script type="text/babel">
     const { useState, useEffect } = React;
 
-    // 100% 穩定相容的日系極簡純線條向量 SVG 圖示元件組
     const Icons = {
-      // 日系手寫感胖嘟嘟暖金幸運星 🌟
       Sparkles: (props) => (
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
@@ -162,7 +152,6 @@
       Car: () => (
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-stone-600 mr-2 shrink-0"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
       ),
-      // 🎵 娛樂符號：音樂雙音符
       Compass: () => (
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-stone-600 mr-2 shrink-0">
           <path d="M9 17V5l10-2v12" />
@@ -170,7 +159,6 @@
           <circle cx="16" cy="15" r="3" />
         </svg>
       ),
-      // 🪙 預備金符號：極簡圓形硬幣 + 中間帶有 $ 符號 
       Coins: () => (
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-stone-600 mr-2 shrink-0">
           <circle cx="12" cy="12" r="10" />
@@ -186,7 +174,6 @@
       AlertCircle: (props) => (
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={props?.className || "w-6 h-6"}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       ),
-      // ⚠️ 莫蘭迪警告標籤內用的極簡白色驚嘆號圖示
       WarningWhite: () => (
         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 text-white"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       )
@@ -195,8 +182,6 @@
     function App() {
       const [loading, setLoading] = useState(true);
       
-      // 💡 【自動辨識 PWA 跳轉入口】
-      // 預設為 'links'，如果偵測到是從手機主畫面（帶有 ?pwa=true）點開，會自動跳轉至 'challenge' 存錢挑戰分頁！
       const [activeTab, setActiveTab] = useState(() => {
         const params = new URLSearchParams(window.location.search);
         return params.get('pwa') === 'true' ? 'challenge' : 'links';
@@ -206,18 +191,17 @@
       const [showClosedModal, setShowClosedModal] = useState(false);
       const [showResetConfirm, setShowResetConfirm] = useState(false);
       
-      // 30 天挑戰達成後的慶祝動畫與卡片彈窗
+      // 30天挑戰達成後的慶祝動畫
       const [showCelebration, setShowCelebration] = useState(false);
 
       // =======================================================================
-      // ⭐【 咕嚕專屬：手動更改賣場狀態處 】⭐
+      // 【 手動更改賣場狀態 】
       // =======================================================================
-      // 如果你想要更改 7-11 賣場的營運模式，請直接修改下方 'spot' 內的文字：
       //
-      // 🟢 'spot'   => 顯示「現貨販售中」（黑色經典樣式，點擊可直接開啟賣場網頁）
-      // 🔴 'closed' => 顯示「此月訂單已滿，賣場暫不開放」（莫蘭迪質感豆沙色按鈕，點擊跳出溫馨客滿提示）
+      // 🟢 'spot'   => 「現貨販售中」
+      // 🔴 'closed' => 「此月訂單已滿，賣場暫不開放」
       //
-      // 範例：想要關閉時改成 const [shopStatus, setShopStatus] = useState('closed');
+      // e.g. const [shopStatus, setShopStatus] = useState('（更改此處）'); 
       // =======================================================================
       const [shopStatus, setShopStatus] = useState('closed'); 
 
@@ -236,7 +220,7 @@
         "「積少成多，每天一點點小錢也能積成一棟房子。」",
         "「存錢不是要限制消費，而是為了給未來的自己更多自由。」",
         "「千里之行，始於足下，現在就開始儲蓄，一定不會辜負自己。」",
-        "" + "「簡單的生活最富足，用剛剛好的預算，過著閃閃發亮的日子。」",
+        "「簡單的生活最富足，用剛剛好的預算，過著閃閃發亮的日子。」",
         "「每天存一點，未來更亮眼。」"
       ];
       const [sloganIndex, setSloganIndex] = useState(0);
@@ -304,7 +288,6 @@
         const colors = ['#E9C46A', '#D4A39D', '#8F9E8B', '#1c1917', '#A5928E'];
         const particles = [];
 
-        // 噴射初速度與紙屑量
         for (let i = 0; i < 120; i++) {
           particles.push({
             x: canvas.width / 2,
@@ -324,8 +307,8 @@
           particles.forEach((p, index) => {
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.35; // 重力
-            p.vx *= 0.98;  // 風阻
+            p.vy += 0.35; 
+            p.vx *= 0.98;  
             p.rotation += p.rotationSpeed;
 
             if (p.vy > 0) {
@@ -346,7 +329,6 @@
             ctx.restore();
           });
 
-          // 保持少量環境飄落紙屑，增添熱烈感
           if (particles.length < 40 && Math.random() < 0.25) {
             particles.push({
               x: Math.random() * canvas.width,
@@ -426,7 +408,6 @@
         ? { text: '現貨販售中', classes: 'bg-stone-900 text-white' }
         : { text: '此月訂單已滿，賣場暫不開放', classes: 'bg-[#A5928E] text-white opacity-95' };
 
-      // 💡 【生活化儲蓄金額成果備註換算器 - 僅對變動的物件部分進行拆解】
       const getSavingsEquivalent = (amount) => {
         if (amount < 1000) {
           return { prefix: "= 可以吃", target: "一次吃到飽", suffix: "！" };
@@ -447,7 +428,7 @@
         <div className="min-h-screen bg-[#FAF9F6] text-stone-800 font-sans selection:bg-stone-200 selection:text-stone-900 pb-16">
           <header className="max-w-md mx-auto pt-8 px-6 pb-4 text-center">
             
-            {/* 🐰 純淨兔兔大頭貼渲染區：100% 完美呼叫本地端的 image.png */}
+            {/* 呼叫大頭貼：image.png */}
             <div className="relative w-28 h-28 mx-auto mb-3 transition-transform duration-300 hover:scale-105">
               <img 
                 src="image.png" 
@@ -460,7 +441,6 @@
             <p className="text-xs text-stone-500 mt-1.5 tracking-wider font-light">｜大學生無痛理財・自製存錢袋・儀式感存錢｜</p>
             
             <div className="mt-5 px-5 py-4 bg-white border border-stone-200 rounded-md max-w-sm mx-auto text-left relative overflow-hidden">
-              {/* 語錄右上角：暖金色實心小星星 */}
               <button onClick={handleSloganChange} className="absolute right-3 top-3 p-1 hover:bg-stone-100 rounded transition-all focus:outline-none">
                 <Icons.Sparkles fill="#E9C46A" className={`w-4 h-4 text-stone-805 transition-transform duration-500 ${rotateSparkle ? 'rotate-180 scale-110' : ''}`} />
               </button>
@@ -505,29 +485,20 @@
                   <Icons.ChevronRight className="w-4 h-4 text-stone-400" />
                 </a>
 
-                {/* 🛍| 手作精選周邊商品展示區（五大欄位，絲滑橫向滑動 snap 效果） */}
+                {/* 手作精選周邊商品展示區 */}
                 <div className="space-y-3 pt-3 overflow-hidden">
                   <div className="flex items-center justify-between px-0.5">
-                    {/* 💡 已為您將「日常目標對照 💡」精準更改為「我的精選商品 🎨」，右側標記小字改為 kuru's design */}
                     <h3 className="text-xs font-bold tracking-wider text-stone-400 uppercase">我的精選商品 🎨</h3>
                     <span className="text-[10px] text-stone-400">kuru's design</span>
                   </div>
-                  
-                  {/* 💡【完美貼合滾動補償設計】
-                      加入了 scroll-pl-6 與 scroll-pr-6。
-                      當子卡片觸發 snap 對齊時，會原生對齊至 container 的 24px 內距處。
-                      這徹底解決了 leftmost 最左邊卡片的邊框與陰影在滾動邊界被硬生生切除、遮蔽的瀏覽器渲染 Bug！
-                  */}
                   <div className="flex overflow-x-auto gap-4 pt-1 pb-3 -mx-6 px-6 no-scrollbar scroll-smooth snap-x snap-mandatory scroll-pl-6 scroll-pr-6">
                     
-                    {/* 💡 滾動開端微補償佔位符 */}
                     <div className="shrink-0 w-[1px]" />
 
                     {/* 商品 1：手作雙色存錢本 */}
                     <a href={myshipUrl} onClick={handleShopClick} target={shopStatus === 'closed' ? '_self' : '_blank'} className="snap-start shrink-0 w-[140px] bg-white border border-stone-200 rounded-md overflow-hidden flex flex-col hover:border-stone-400 transition-all group">
                       <div className="aspect-[3/4] bg-[#FAF9F6] relative flex items-center justify-center border-b border-stone-100 p-2">
-                        {/* 💡【如何替換成您的真實商品圖片？】
-                            將您的商品圖片（例如 book.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
+                        {/* 商品圖片（例如 book.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
                             <img src="book.png" alt="手作雙色存錢本" className="w-full h-full object-cover" />
                         */}
                         <svg viewBox="0 0 100 120" className="w-16 h-16 opacity-80 group-hover:scale-105 transition-transform">
@@ -548,8 +519,7 @@
                     {/* 商品 2：客製透明拉鍊袋 */}
                     <a href={myshipUrl} onClick={handleShopClick} target={shopStatus === 'closed' ? '_self' : '_blank'} className="snap-start shrink-0 w-[140px] bg-white border border-stone-200 rounded-md overflow-hidden flex flex-col hover:border-stone-400 transition-all group">
                       <div className="aspect-[3/4] bg-[#FAF9F6] relative flex items-center justify-center border-b border-stone-100 p-2">
-                        {/* 💡【如何替換成您的真實商品圖片？】
-                            將您的商品圖片（例如 zipper_bag.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
+                        {/* 商品圖片（例如 zipper_bag.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
                             <img src="zipper_bag.png" alt="客製透明拉鍊袋" className="w-full h-full object-cover" />
                         */}
                         <svg viewBox="0 0 100 120" className="w-16 h-16 opacity-80 group-hover:scale-105 transition-transform">
@@ -570,8 +540,7 @@
                     {/* 商品 3：存錢挑戰打卡卡 */}
                     <a href={myshipUrl} onClick={handleShopClick} target={shopStatus === 'closed' ? '_self' : '_blank'} className="snap-start shrink-0 w-[140px] bg-white border border-stone-200 rounded-md overflow-hidden flex flex-col hover:border-stone-400 transition-all group">
                       <div className="aspect-[3/4] bg-[#FAF9F6] relative flex items-center justify-center border-b border-stone-100 p-2">
-                        {/* 💡【如何替換成您的真實商品圖片？】
-                            將您的商品圖片（例如 card.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
+                        {/* 商品圖片（例如 card.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
                             <img src="card.png" alt="存錢挑戰打卡卡" className="w-full h-full object-cover" />
                         */}
                         <svg viewBox="0 0 100 120" className="w-16 h-16 opacity-80 group-hover:scale-105 transition-transform">
@@ -600,8 +569,7 @@
                     {/* 商品 4：迷你收納夾零錢袋 */}
                     <a href={myshipUrl} onClick={handleShopClick} target={shopStatus === 'closed' ? '_self' : '_blank'} className="snap-start shrink-0 w-[140px] bg-white border border-stone-200 rounded-md overflow-hidden flex flex-col hover:border-stone-400 transition-all group">
                       <div className="aspect-[3/4] bg-[#FAF9F6] relative flex items-center justify-center border-b border-stone-100 p-2">
-                        {/* 💡【如何替換成您的真實商品圖片？】
-                            將您的商品圖片（example: purse.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
+                        {/* 商品圖片（例如 purse.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
                             <img src="purse.png" alt="迷你收納夾零錢袋" className="w-full h-full object-cover" />
                         */}
                         <svg viewBox="0 0 100 120" className="w-16 h-16 opacity-80 group-hover:scale-105 transition-transform">
@@ -619,8 +587,7 @@
                     {/* 商品 5：莫蘭迪手札點綴件 */}
                     <a href={myshipUrl} onClick={handleShopClick} target={shopStatus === 'closed' ? '_self' : '_blank'} className="snap-start shrink-0 w-[140px] bg-white border border-stone-200 rounded-md overflow-hidden flex flex-col hover:border-stone-400 transition-all group">
                       <div className="aspect-[3/4] bg-[#FAF9F6] relative flex items-center justify-center border-b border-stone-100 p-2">
-                        {/* 💡【如何替換成您的真實商品圖片？】
-                            將您的商品圖片（例如 deco.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
+                        {/* 商品圖片（例如 deco.png）放到 index.html 相同的資料夾。刪除下方的 <svg> ... </svg> 區塊並更換為 <img> 標籤：
                             <img src="deco.png" alt="莫蘭迪手札點綴件" className="w-full h-full object-cover" />
                         */}
                         <svg viewBox="0 0 100 120" className="w-16 h-16 opacity-80 group-hover:scale-105 transition-transform">
@@ -657,8 +624,6 @@
                     <label className="block text-xs text-stone-500 mb-2 font-semibold">請輸入本月總收入 (NT$)</label>
                     <div className="relative">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 text-sm font-bold">NT$</span>
-                      
-                      {/* 💡 已完全移除內建的上下調節小箭頭 */}
                       <input 
                         type="number" 
                         value={totalIncome === 0 ? '' : totalIncome} 
@@ -673,7 +638,6 @@
                     <div className="flex justify-between items-center">
                       <span className="text-xs text-stone-500 font-semibold">各項預算比例</span>
                       
-                      {/* 🎨 莫蘭迪色質感提示 */}
                       <span className="text-xs font-bold transition-all">
                         {totalPercentSum === 100 ? (
                           <span className="inline-flex items-center gap-1 bg-[#8F9E8B] text-white px-2 py-0.5 rounded-sm text-[11px] font-bold tracking-wide">
@@ -702,7 +666,6 @@
                           </div>
                           <div className="flex items-center space-x-2">
                             <div className="flex items-center bg-white border border-stone-200 rounded px-1.5 py-0.5">
-                              {/* 💡 已完全移除內建的上下調節小箭頭 */}
                               <input 
                                 type="number" 
                                 value={cat.percent} 
@@ -716,13 +679,12 @@
                             <button onClick={() => deleteCategory(cat.id)} className="p-1 hover:text-stone-955 text-stone-400 transition-colors"><Icons.Trash2 /></button>
                           </div>
                         </div>
-                        {/* 🎨 滑桿配色已通過全域 CSS 完全調整為莫蘭迪灰棕調，相容流暢 */}
                         <input type="range" min="0" max="100" value={cat.percent === '' ? 0 : cat.percent} onChange={(e) => handlePercentChange(cat.id, e.target.value)} className="w-full h-1 appearance-none cursor-pointer" />
                       </div>
                     ))}
                   </div>
 
-                  {/* 🧹 自訂類別區塊 */}
+                  {/* 自訂類別 */}
                   <div className="mt-5 pt-4 border-t border-stone-200 flex gap-2">
                     <input 
                       type="text" 
@@ -779,13 +741,11 @@
                     <button onClick={() => setShowResetConfirm(true)} className="text-[10px] text-stone-500 hover:text-stone-900 flex items-center font-semibold focus:outline-none"><Icons.RefreshCw />重置挑戰</button>
                   </div>
 
-                  {/* 每日存錢金額設定（已完全移除了目標自訂輸入框，使界面極致簡練） */}
                   <div className="mb-5 p-4 bg-stone-50 border border-stone-200 rounded-md space-y-4">
                     <div>
                       <label className="block text-[11px] text-stone-500 font-semibold mb-1.5">每日存錢金額</label>
                       <div className="relative">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs font-bold">NT$</span>
-                        {/* 💡 已完全移除內建的上下調節小箭頭 */}
                         <input type="number" value={dailySaveAmount === 0 ? '' : dailySaveAmount} onChange={(e) => { setDailySaveAmount(e.target.value === '' ? 0 : parseInt(e.target.value, 10)); }} placeholder="例如: 100" className="w-full pl-10 pr-4 py-2 bg-white border border-stone-200 rounded-sm text-stone-800 text-xs font-semibold focus:outline-none focus:border-stone-800 transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
                       </div>
                     </div>
@@ -910,13 +870,9 @@
             </div>
           )}
 
-          {/* 🎉 存錢挑戰 30 天達成的日系極簡恭喜彈窗與 Canvas 灑紙屑動畫 */}
           {showCelebration && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/40 backdrop-blur-sm animate-fadeIn">
-              {/* 紙屑畫布 */}
-              <canvas id="celebration-canvas" className="absolute inset-0 pointer-events-none w-full h-full" />
-              
-              {/* 恭喜卡片 (俐落細框線) */}
+              <canvas id="celebration-canvas" className="absolute inset-0 pointer-events-none w-full h-full" />              
               <div className="bg-[#FAF9F6] border-2 border-stone-900 max-w-sm w-full p-6 text-center rounded-md relative z-10 animate-scaleUp">
                 <button 
                   onClick={() => setShowCelebration(false)}
@@ -933,8 +889,6 @@
                 </div>
                 
                 <h3 className="font-bold text-stone-900 text-base tracking-widest mb-1">🎉 30天挑戰達成！</h3>
-                
-                {/* 🌟 【精緻紙質手寫收據卡：動態金額與生活目標展示】 */}
                 <div className="bg-white border border-stone-200 p-4 my-5 rounded text-center relative overflow-hidden">
                   <div className="absolute top-1.5 left-1.5 w-2 h-2 border-t border-l border-stone-300"></div>
                   <div className="absolute top-1.5 right-1.5 w-2 h-2 border-t border-r border-stone-300"></div>
@@ -943,14 +897,12 @@
                   
                   <span className="text-[9px] text-stone-400 block tracking-widest font-semibold uppercase">SAVINGS ACCOMPLISHED</span>
                   
-                  {/* 特大加粗金額標籤，使用溫潤莫蘭迪灰綠色襯底背景 */}
                   <div className="my-2.5 py-1.5 bg-[#8F9E8B]/10 rounded border border-[#8F9E8B]/20 inline-block px-4">
                     <span className="text-2xl font-black text-stone-900 tracking-wider">
                       ${(30 * dailySaveAmount).toLocaleString()} <span className="text-xs font-bold text-stone-600">元</span>
                     </span>
                   </div>
                   
-                  {/* ＝ 相當於買下 ---- 的價錢！🐰 已全面微調為：只有變動的目標才加暖金高亮底框，前綴字"=可以"保持無框極簡 */}
                   <div className="text-xs text-stone-500 border-t border-dashed border-stone-200 pt-2.5 mt-1 leading-relaxed">
                     {(() => {
                       const eq = getSavingsEquivalent(30 * dailySaveAmount);
