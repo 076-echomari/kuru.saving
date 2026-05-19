@@ -191,15 +191,14 @@
       const [showClosedModal, setShowClosedModal] = useState(false);
       const [showResetConfirm, setShowResetConfirm] = useState(false);
       
-      // 30天挑戰達成後的慶祝動畫
       const [showCelebration, setShowCelebration] = useState(false);
 
       // =======================================================================
-      // 【 手動更改賣場狀態 】
+      // 【 更改賣場狀態 】
       // =======================================================================
       //
-      // 🟢 'spot'   => 「現貨販售中」
-      // 🔴 'closed' => 「此月訂單已滿，賣場暫不開放」
+      // 'spot'   => 「現貨販售中」
+      // 'closed' => 「此月訂單已滿，賣場暫不開放」
       //
       // e.g. const [shopStatus, setShopStatus] = useState('（更改此處）'); 
       // =======================================================================
